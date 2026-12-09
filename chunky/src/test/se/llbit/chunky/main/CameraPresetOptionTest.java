@@ -47,26 +47,8 @@ public class CameraPresetOptionTest {
   }
 
   @Test
-  public void testCameraByIndex() {
-    options.cameraIndex = 0;
-    assertTrue(Chunky.loadCameraPreset(scene, options));
-    assertEquals(40, scene.camera().getFov());
-
-    options.cameraIndex = 1;
-    assertTrue(Chunky.loadCameraPreset(scene, options));
-    assertEquals(80, scene.camera().getFov());
-  }
-
-  @Test
   public void testUnknownCameraName() {
     options.cameraName = "third";
-    assertFalse(Chunky.loadCameraPreset(scene, options));
-    assertEquals(60, scene.camera().getFov());
-  }
-
-  @Test
-  public void testCameraIndexOutOfRange() {
-    options.cameraIndex = 2;
     assertFalse(Chunky.loadCameraPreset(scene, options));
     assertEquals(60, scene.camera().getFov());
   }

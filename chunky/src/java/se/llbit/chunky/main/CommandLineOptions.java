@@ -299,12 +299,6 @@ public class CommandLineOptions {
 
     registerOption(new String[] {"-camera", "-camera-name"}, new Range(1), arguments -> {
       options.cameraName = arguments.get(0);
-      options.cameraIndex = -1;
-    });
-
-    registerOption("-camera-index", new Range(1), arguments -> {
-      options.cameraIndex = Integer.parseInt(arguments.get(0));
-      options.cameraName = null;
     });
 
     registerOption("-threads", new Range(1),

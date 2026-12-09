@@ -174,7 +174,7 @@ public class Chunky {
       if (options.target != -1) {
         sceneManager.getScene().setTargetSpp(options.target);
       }
-      if ((options.cameraName != null || options.cameraIndex != -1)
+      if ((options.cameraName != null)
           && !loadCameraPreset(sceneManager.getScene(), options)) {
         return 1;
       }
@@ -211,22 +211,14 @@ public class Chunky {
   }
 
   /**
-   * Load the camera preset selected by the -camera or -camera-index option.
+   * Load the camera preset selected by the -camera cli option.
    *
    * @return {@code false} if the scene has no such camera preset
    */
   static boolean loadCameraPreset(Scene scene, ChunkyOptions options) {
     JsonObject presets = scene.getCameraPresets();
     String name = options.cameraName;
-    if (options.cameraIndex != -1) {
-      if (options.cameraIndex >= presets.size()) {
-        System.err.format("Camera preset index %d is out of range, the scene has %d camera presets.%n",
-            options.cameraIndex, presets.size());
-        printCameraPresets(presets);
-        return false;
-      }
-      name = presets.get(options.cameraIndex).name;
-    } else if (!presets.get(name).isObject()) {
+    if (!presets.get(name).isObject()) {
       System.err.format("Camera preset \"%s\" not found.%n", name);
       printCameraPresets(presets);
       return false;
