@@ -174,9 +174,8 @@ public class Chunky {
       if (options.target != -1) {
         sceneManager.getScene().setTargetSpp(options.target);
       }
-      if ((options.cameraName != null)
-          && !loadCameraPreset(sceneManager.getScene(), options)) {
-        return 1;
+      if (options.cameraName != null) {
+        loadCameraPreset(sceneManager.getScene(), options);
       }
       if (logger.getNumErrors() > 0) {
         if (!options.force) {
@@ -212,25 +211,22 @@ public class Chunky {
 
   /**
    * Load the camera preset selected by the -camera cli option.
-   *
-   * @return {@code false} if the scene has no such camera preset
    */
-  static boolean loadCameraPreset(Scene scene, ChunkyOptions options) {
+  static void loadCameraPreset(Scene scene, ChunkyOptions options) {
     JsonObject presets = scene.getCameraPresets();
     String name = options.cameraName;
-    if (!presets.get(name).isObject()) {
-      System.err.format("Camera preset \"%s\" not found.%n", name);
+    if (presets.get(name).isObject()) {
+      scene.loadCameraPreset(name);
+    } else {
+      Log.errorf("Camera preset \"%s\" not found.%n", name);
       printCameraPresets(presets);
-      return false;
     }
-    scene.loadCameraPreset(name);
-    return true;
   }
 
   private static void printCameraPresets(JsonObject presets) {
-    System.err.println("Available camera presets:");
+    Log.errorf("Available camera presets:");
     for (int i = 0; i < presets.size(); ++i) {
-      System.err.format("  %d: %s%n", i, presets.get(i).name);
+      Log.errorf("  %d: %s%n", i, presets.get(i).name);
     }
   }
 

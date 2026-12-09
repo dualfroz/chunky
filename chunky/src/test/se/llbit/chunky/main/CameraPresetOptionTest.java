@@ -19,14 +19,16 @@ package se.llbit.chunky.main;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import se.llbit.chunky.renderer.scene.Scene;
+import se.llbit.log.Level;
+import se.llbit.log.Log;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class CameraPresetOptionTest {
   private Scene scene;
   private ChunkyOptions options;
+  private HeadlessErrorTrackingLogger logger;
 
   @BeforeEach
   public void setUp() {
@@ -37,19 +39,27 @@ public class CameraPresetOptionTest {
     scene.saveCameraPreset("second");
     scene.camera().setFoV(60);
     options = ChunkyOptions.getDefaults();
+
+    HeadlessErrorTrackingLogger logger = new HeadlessErrorTrackingLogger();
+    Log.setReceiver(logger, Level.ERROR);
+    this.logger = logger;
   }
 
   @Test
   public void testCameraByName() {
     options.cameraName = "second";
-    assertTrue(Chunky.loadCameraPreset(scene, options));
+    Chunky.loadCameraPreset(scene, options);
+
+    assertEquals(0, logger.getNumErrors());
     assertEquals(80, scene.camera().getFov());
   }
 
   @Test
   public void testUnknownCameraName() {
     options.cameraName = "third";
-    assertFalse(Chunky.loadCameraPreset(scene, options));
+    Chunky.loadCameraPreset(scene, options);
+
+    assertNotEquals(0, logger.getNumErrors());
     assertEquals(60, scene.camera().getFov());
   }
 }
