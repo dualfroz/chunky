@@ -50,6 +50,7 @@ import se.llbit.log.Level;
 import se.llbit.log.Log;
 import se.llbit.log.Receiver;
 import se.llbit.util.TaskTracker;
+import se.llbit.util.annotation.NotNull;
 import se.llbit.util.concurrent.ChunkyThread;
 
 import java.io.File;
@@ -175,7 +176,7 @@ public class Chunky {
         sceneManager.getScene().setTargetSpp(options.target);
       }
       if (options.cameraName != null) {
-        loadCameraPreset(sceneManager.getScene(), options);
+        loadCameraPreset(sceneManager.getScene(), options.cameraName);
       }
       if (logger.getNumErrors() > 0) {
         if (!options.force) {
@@ -210,11 +211,10 @@ public class Chunky {
   }
 
   /**
-   * Load the camera preset selected by the -camera cli option.
+   * Load the camera {@code name} into {@code scene}.
    */
-  static void loadCameraPreset(Scene scene, ChunkyOptions options) {
+  static void loadCameraPreset(Scene scene, @NotNull String name) {
     JsonObject presets = scene.getCameraPresets();
-    String name = options.cameraName;
     if (presets.get(name).isObject()) {
       scene.loadCameraPreset(name);
     } else {

@@ -27,7 +27,6 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class CameraPresetOptionTest {
   private Scene scene;
-  private ChunkyOptions options;
   private HeadlessErrorTrackingLogger logger;
 
   @BeforeEach
@@ -38,7 +37,6 @@ public class CameraPresetOptionTest {
     scene.camera().setFoV(80);
     scene.saveCameraPreset("second");
     scene.camera().setFoV(60);
-    options = ChunkyOptions.getDefaults();
 
     HeadlessErrorTrackingLogger logger = new HeadlessErrorTrackingLogger();
     Log.setReceiver(logger, Level.ERROR);
@@ -47,8 +45,7 @@ public class CameraPresetOptionTest {
 
   @Test
   public void testCameraByName() {
-    options.cameraName = "second";
-    Chunky.loadCameraPreset(scene, options);
+    Chunky.loadCameraPreset(scene, "second");
 
     assertEquals(0, logger.getNumErrors());
     assertEquals(80, scene.camera().getFov());
@@ -56,8 +53,7 @@ public class CameraPresetOptionTest {
 
   @Test
   public void testUnknownCameraName() {
-    options.cameraName = "third";
-    Chunky.loadCameraPreset(scene, options);
+    Chunky.loadCameraPreset(scene, "third");
 
     assertNotEquals(0, logger.getNumErrors());
     assertEquals(60, scene.camera().getFov());
